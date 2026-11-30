@@ -1,0 +1,292 @@
+import java.util.Scanner;
+public class StringUtil {
+
+    /**
+     * Concatenates two strings.
+     * @param str1 first string
+     * @param str2 second string
+     * @return concatenated string
+     */
+    public static String concat(String str1, String str2) {
+        return str1 + str2;
+    }
+
+    /**
+     * Concatenates two integers and a string.
+     * @param a first integer
+     * @param b second integer
+     * @param str string
+     * @return concatenated string
+     */
+    public static String concat(int a, int b, String str) {
+        return a + b + str;
+    }
+
+    /**
+     * Concatenates a string, an integer and another string.
+     * @param str1 first string
+     * @param a integer
+     * @param str2 second string
+     * @return concatenated string
+     */
+    public static String concat(String str1, int a, String str2) {
+        return str1 + a + str2;
+    }
+
+    /**
+     * Concatenates a string, two integers and another string.
+     * @param str1 first string
+     * @param a first integer
+     * @param b second integer
+     * @param str2 second string
+     * @return concatenated string
+     */
+    public static String concat(String str1, int a, int b, String str2) {
+        return str1 + a + b + str2;
+    }
+
+
+    /**
+     * Prints each word on a new line.
+     *
+     * @param line the given string
+     */
+    public static void printWords(String line) {
+        System.out.println(line.replace(" ", "\n"));
+    }
+
+    /**
+     * Reverses the given string.
+     *
+     * @param line the given string
+     * @return reversed string
+     */
+    public static String reverse(String line) {
+        StringBuilder result = new StringBuilder(line);
+        return result.reverse().toString();
+    }
+
+
+    /**
+     * Counts how many times the token occurs in the given string.
+     *
+     * @param line the given text
+     * @param token the substring to find
+     * @return number of occurrences
+     */
+    public static int countSubString(String line, String token) {
+        if (line == null || token == null || token.isEmpty()) {
+            return 0;
+        }
+
+        int count = 0;
+        int index = 0;
+
+        while ((index = line.indexOf(token, index)) != -1) {
+            count++;
+            index += token.length();
+        }
+
+        return count;
+    }
+
+    /**
+     * Converts the given string to uppercase.
+     *
+     * @param line the given text
+     * @return uppercase string
+     */
+    public static String toUpperCaseString(String line) {
+        return line.toUpperCase();
+    }
+
+    /**
+     * Converts the given string to uppercase using StringBuilder.
+     *
+     * @param line the given text
+     * @return uppercase string
+     */
+    public static String toUpperCaseBuilder(String line) {
+        StringBuilder result = new StringBuilder(line);
+
+        for (int i = 0; i < result.length(); i++) {
+            result.setCharAt(i, Character.toUpperCase(result.charAt(i)));
+        }
+
+        return result.toString();
+    }
+
+    /**
+     * Reads a string from console and fills it with '*' until its length is 20.
+     */
+    public static void fillString() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter a string:");
+        String line = scanner.nextLine();
+
+        while (line.length() < 20) {
+            line += "*";
+        }
+
+        System.out.println(line);
+    }
+
+    /**
+     * Removes all 'a' characters from the given string.
+     *
+     * @param line the given text
+     * @return string without 'a' characters
+     */
+    public static String removeA(String line) {
+        return line.replace("a", "");
+    }
+
+    /**
+     * Removes all 'a' characters using StringBuilder.
+     *
+     * @param line the given text
+     * @return string without 'a' characters
+     */
+    public static String removeABuilder(String line) {
+        StringBuilder result = new StringBuilder(line);
+
+        for (int i = 0; i < result.length(); i++) {
+            if (result.charAt(i) == 'a') {
+                result.deleteCharAt(i);
+                i--;
+            }
+        }
+
+        return result.toString();
+    }
+
+    /**
+     * Replaces all 'a' characters with '*'.
+     *
+     * @param line the given text
+     * @return string with 'a' replaced by '*'
+     */
+    public static String replaceA(String line) {
+        return line.replace('a', '*');
+    }
+
+    /**
+     * Finds the longest word in the given string.
+     *
+     * @param line the given text
+     * @return the longest word
+     */
+    public static String longestWord(String line) {
+        String[] words = line.split(" ");
+        String longest = "";
+
+        for (String word : words) {
+            word = word.replace(".", "");
+
+            if (word.length() > longest.length()) {
+                longest = word;
+            }
+        }
+
+        return longest;
+    }
+
+    /**
+     * Finds the first occurrence index of the given character.
+     *
+     * @param line the given text
+     * @param c the character to find
+     * @return index of the first occurrence
+     */
+    public static int findIndex(String line, String c) {
+        return line.indexOf(c);
+    }
+
+    /**
+     * Prints substring from the beginning up to index n.
+     *
+     * @param line the given string
+     * @param n the ending index
+     */
+    public static void printSubLine(String line, int n) {
+        System.out.println(line.substring(0, n + 1));
+    }
+
+    /**
+     * Prints substring from the beginning up to index n using StringBuilder.
+     *
+     * @param line the given StringBuilder
+     * @param n the ending index
+     */
+    public static void printSubLine(StringBuilder line, int n) {
+        System.out.println(line.substring(0, n + 1));
+    }
+
+    /**
+     * Checks whether the given string is not null and not empty.
+     *
+     * @param line the given string
+     * @return true if the string is not null and not empty
+     */
+    public static boolean isNotEmpty(String line) {
+        return line != null && !line.isEmpty();
+    }
+
+
+    /**
+     * Splits the given sentence by commas and finds the longest part.
+     *
+     * @param line the given sentence
+     * @return the longest part of the sentence
+     */
+    public static String longestPart(String line) {
+        String[] words = line.split(",");
+        String longest = "";
+
+        for (String word : words) {
+            word = word.trim();
+
+            if (word.length() > longest.length()) {
+                longest = word;
+            }
+        }
+
+        return longest;
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println(concat("hello", "world"));
+        System.out.println(concat(1, 2, "hello"));
+        System.out.println(concat("1", 2, "hello"));
+        System.out.println(concat("hello", 1, 2, "world"));
+        System.out.println("Task 2:");
+        printWords("We are living in");
+        System.out.println(reverse("sample"));
+        String line = "We are living in an yellow submarine. We don't have anything";
+        System.out.println(countSubString(line, "in"));
+        System.out.println(toUpperCaseString("hello world"));
+        System.out.println(toUpperCaseBuilder("hello world"));
+        fillString();
+        String line1 = "We are living in an yellow submarine. We don't have anything";
+
+        System.out.println(removeA(line1));
+        System.out.println(removeABuilder(line1));
+        System.out.println(replaceA(line1));
+        System.out.println(longestWord(line1));
+        System.out.println(findIndex(line1, "a"));
+
+        printSubLine("Hello World", 4);
+
+        StringBuilder text = new StringBuilder("Hello World");
+        printSubLine(text, 4);
+
+        System.out.println(isNotEmpty("Hello"));
+        System.out.println(isNotEmpty(""));
+        System.out.println(isNotEmpty(null));
+
+        String line2 = "We, are, living, in an, yellow, submarine, We don't, have anything";
+        System.out.println(longestPart(line2));
+    }
+}

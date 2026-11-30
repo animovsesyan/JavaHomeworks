@@ -1,0 +1,104 @@
+
+import java.time.*;
+import java.util.Scanner;
+
+public class JavaTime {
+    public static void main(String[] args) {
+
+        Scanner scanner = new Scanner(System.in);
+
+        // 1. Print today's date
+        LocalDate today = LocalDate.now();
+        System.out.println("Today's date: " + today);
+
+        // 2. Parse a String into LocalDate
+        String dateString = "2025-12-31";
+        LocalDate date = LocalDate.parse(dateString);
+        System.out.println("Parsed date: " + date);
+
+        // 3. Calculate age using Period.between()
+        String birthdate = "2007-06-16";
+        LocalDate birthday = LocalDate.parse(birthdate);
+
+        Period age = Period.between(birthday, today);
+        System.out.println("Age: " + age.getYears() + " years");
+
+        // 4. Add 100 days to an input date
+        System.out.print("Enter a date (yyyy-MM-dd): ");
+        String inputDate = scanner.nextLine();
+
+        LocalDate newDate = LocalDate.parse(inputDate);
+        newDate = newDate.plusDays(100);
+
+        System.out.println("Date after 100 days: " + newDate);
+
+        // 5. Display current system time
+        LocalTime currentTime = LocalTime.now();
+        System.out.println("Current system time: " + currentTime);
+
+        // 6. Print current time in different time zones
+        ZonedDateTime tokyo =
+                ZonedDateTime.now(ZoneId.of("Asia/Tokyo"));
+
+        ZonedDateTime newYork =
+                ZonedDateTime.now(ZoneId.of("America/New_York"));
+
+        ZonedDateTime yerevan =
+                ZonedDateTime.now(ZoneId.of("Asia/Yerevan"));
+
+        System.out.println("Tokyo time: " + tokyo);
+        System.out.println("New York time: " + newYork);
+        System.out.println("Yerevan time: " + yerevan);
+
+        // 7. Convert meeting time to London and Los Angeles
+        LocalDateTime meetingDateTime =
+                LocalDateTime.parse("2025-07-26T14:00");
+
+        ZonedDateTime meetingYerevan = meetingDateTime
+                .atZone(ZoneId.of("Asia/Yerevan"));
+
+        ZonedDateTime meetingLondon = meetingYerevan
+                .withZoneSameInstant(ZoneId.of("Europe/London"));
+
+        ZonedDateTime meetingLosAngeles = meetingYerevan
+                .withZoneSameInstant(ZoneId.of("America/Los_Angeles"));
+
+        System.out.println("Meeting in Yerevan: " + meetingYerevan);
+        System.out.println("Meeting in London: " + meetingLondon);
+        System.out.println("Meeting in Los Angeles: " + meetingLosAngeles);
+
+        // 8. Calculate time difference using Duration.between()
+        LocalTime time1 = LocalTime.of(8, 0);
+        LocalTime time2 = LocalTime.of(15, 45);
+
+        Duration difference = Duration.between(time1, time2);
+
+        System.out.println("Time difference: "
+                + difference.toHours() + " hours and "
+                + difference.toMinutesPart() + " minutes");
+
+        // 9. Check whether an entered date is Saturday or Sunday
+        System.out.print("Enter a date to check (yyyy-MM-dd): ");
+        String checkDateString = scanner.nextLine();
+
+        LocalDate checkDate = LocalDate.parse(checkDateString);
+        DayOfWeek day = checkDate.getDayOfWeek();
+
+        System.out.println("Day of the week: " + day);
+
+        if (day == DayOfWeek.SATURDAY || day == DayOfWeek.SUNDAY) {
+            System.out.println("It is a weekend!");
+        } else {
+            System.out.println("It is a weekday.");
+        }
+
+        // 10. Print all available time zone IDs
+        System.out.println("Available Time Zone IDs:");
+
+        for (String zone : ZoneId.getAvailableZoneIds()) {
+            System.out.println(zone);
+        }
+
+        scanner.close();
+    }
+}
